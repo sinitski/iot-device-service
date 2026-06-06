@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: iot-device-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/iot_db
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+mqtt:
+  broker:
+    url: ${MQTT_BROKER_URL:tcp://localhost:1883}
+  client:
+    id: ${MQTT_CLIENT_ID:iot-service-1}
+  username: ${MQTT_USERNAME:}
+  password: ${MQTT_PASSWORD:}
+
+iot:
+  stale-check:
+    interval-ms: 60000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
